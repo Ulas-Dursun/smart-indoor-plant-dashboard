@@ -4,6 +4,9 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: globalThis.process?.env?.GITHUB_PAGES === 'true'
+    ? '/smart-indoor-plant-dashboard/'
+    : '/',
   plugins: [
     react(),
     tailwindcss()
