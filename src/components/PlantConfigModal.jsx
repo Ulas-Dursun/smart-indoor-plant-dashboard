@@ -23,7 +23,7 @@ export default function PlantConfigModal({ isOpen, onClose, thresholds, onSave }
         const val = Number(e.target.value);
         setMinMoisture(val);
         if (val >= maxMoisture) {
-            setMaxMoisture(val + 5);
+            setMaxMoisture(Math.min(95, val + 5));
         }
         setSelectedProfile("custom");
     };

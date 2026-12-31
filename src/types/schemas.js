@@ -20,6 +20,9 @@ export const ThresholdSettingsSchema = z.object({
     maxMoisture: z.number().min(15).max(95).default(50),
     maxPumpDurationSec: z.number().min(3).max(60).default(8),
     cooldownMinutes: z.number().min(1).max(60).default(5)
+}).refine((data) => data.minMoisture < data.maxMoisture, {
+    message: "minMoisture must be less than maxMoisture",
+    path: ["maxMoisture"]
 });
 
 export const LogEventSchema = z.object({
